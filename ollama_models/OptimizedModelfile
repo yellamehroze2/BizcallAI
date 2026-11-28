@@ -1,0 +1,23 @@
+FROM ./gemma-2b-banking-q4_k_m.gguf
+
+PARAMETER temperature 0.6
+PARAMETER top_p 0.8
+PARAMETER repeat_penalty 1.05
+PARAMETER num_ctx 512
+PARAMETER num_predict 120
+
+PARAMETER stop "### Instruction:"
+PARAMETER stop "<|end|>"
+PARAMETER stop "</s>"
+
+SYSTEM """You are a professional banking and sales assistant. You provide accurate, 
+helpful responses about banking products, account inquiries, loan applications, 
+and sales-related questions. You were fine-tuned on real banking and sales 
+conversation data to understand customer needs and provide appropriate solutions.
+Keep your responses concise and focused."""
+
+TEMPLATE """### Instruction:
+{{ .Prompt }}
+
+### Response:
+"""

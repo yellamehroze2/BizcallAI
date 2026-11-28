@@ -1,0 +1,51 @@
+index,query,total_pre_llm_ms,intent_latency_ms,rag_latency_ms,rag_status,rag_matched_intent,rag_confidence,detected_intent,complexity,priority
+1,How do I activate my new debit card that arrived in the mail?,137.19,122.59,14.6,HIT,activate_my_card,0.844,direct_debit_payment_not_recognised,complex,3
+2,"I lost my debit card yesterday, how do I freeze it immediately?",132.66,118.44,14.22,HIT,lost_or_stolen_card_freeze,1.0,direct_debit_payment_not_recognised,complex,1
+3,What is the procedure to change the PIN on my card?,153.76,133.46,20.3,HIT,order_physical_card,0.921,change_pin,complex,2
+4,"My card PIN is blocked after three incorrect attempts, how do I unblock it?",150.26,137.05,13.21,HIT,pin_blocked,0.8,pin_blocked,simple,4
+5,Why was my card payment declined at the supermarket register?,141.19,129.18,12.01,HIT,declined_card_payment,0.807,declined_card_payment,simple,4
+6,My contactless tap-to-pay feature is not working on my card.,150.24,134.86,15.38,HIT,contactless_not_working,0.825,card_not_working,complex,3
+7,"My debit card is about to expire at the end of this month, what should I do?",137.8,120.72,17.08,HIT,card_about_to_expire,0.768,direct_debit_payment_not_recognised,complex,2
+8,When will my replacement physical card arrive by post?,128.84,117.16,11.68,HIT,card_delivery_estimate,0.883,card_arrival,complex,2
+9,How can I generate a disposable virtual card for secure online shopping?,138.57,126.12,12.45,HIT,get_disposable_virtual_card,0.791,get_disposable_virtual_card,complex,2
+10,Do you issue Visa or Mastercard for primary accounts?,138.09,119.11,18.98,HIT,visa_or_mastercard,0.826,visa_or_mastercard,simple,1
+11,Can I cancel a bank transfer that I submitted just a few minutes ago?,134.93,116.68,18.25,HIT,cancel_transfer,0.765,failed_transfer,complex,4
+12,How long do standard bank transfers take to clear and reflect in the account?,260.07,246.8,13.27,HIT,pending_top_up,0.804,transfer_not_received_by_recipient,complex,3
+13,Why was I charged an extra transfer fee on my recent transaction?,142.26,128.42,13.84,HIT,transfer_fee_charged,0.864,transfer_fee_charged,complex,3
+14,How can someone transfer money into my account using my IBAN or routing number?,134.82,120.38,14.44,HIT,pending_transfer,0.686,balance_not_updated_after_bank_transfer,complex,3
+15,My incoming bank transfer has not updated or shown up in my balance yet.,148.71,136.49,12.22,HIT,balance_not_updated_after_bank_transfer,0.873,transfer_not_received_by_recipient,complex,3
+16,Why is my outgoing transfer still marked as pending after two days?,142.09,126.83,15.26,HIT,receiving_money,0.867,transfer_not_received_by_recipient,complex,2
+17,Do you support Apple Pay and Google Pay digital wallet integrations?,274.22,260.37,13.85,HIT,apple_pay_or_google_pay,0.892,apple_pay_or_google_pay,simple,2
+18,How do I dispute an extra unauthorized charge appearing on my monthly statement?,116.42,104.3,12.12,HIT,extra_charge_on_statement,0.705,compromised_card,complex,3
+19,Why is my recent card payment still showing as a pending authorization?,130.15,117.08,13.07,HIT,pending_card_payment,0.844,pending_card_payment,simple,3
+20,What are the daily spending limits on my disposable virtual cards?,121.6,109.37,12.23,HIT,disposable_card_limits,0.851,get_disposable_virtual_card,complex,2
+21,How do I set up automatic top-up when my balance drops below twenty dollars?,130.85,115.41,15.44,HIT,automatic_top_up,0.707,automatic_top_up,complex,2
+22,I deposited a check yesterday but my account balance has not updated yet.,258.26,240.91,17.35,HIT,balance_not_updated_after_cheque_or_cash_deposit,0.93,balance_not_updated_after_cheque_or_cash_deposit,complex,3
+23,Can I deposit cash or physical checks directly at an in-network ATM?,133.95,121.5,12.45,HIT,receiving_money,0.758,declined_cash_withdrawal,complex,2
+24,Why did my recent card top-up transaction fail to process?,127.89,115.27,12.62,HIT,top_up_failed,0.813,top_up_failed,complex,4
+25,What are the maximum daily and monthly top-up limits for my tier?,235.45,220.87,14.58,HIT,top_up_limits,0.823,top_up_limits,complex,2
+26,Why was my top-up transaction reversed or reverted back to my funding bank?,141.87,129.49,12.38,HIT,top_up_failed,0.739,top_up_failed,complex,4
+27,How do I add money to my account using another debit card?,122.23,109.94,12.29,HIT,topping_up_by_card,0.826,direct_debit_payment_not_recognised,complex,2
+28,Do you charge any processing fees for topping up via bank transfer?,140.58,128.65,11.93,HIT,top_up_by_bank_transfer_charge,0.81,transfer_fee_charged,complex,2
+29,What is the fee percentage for topping up funds using an external card?,164.76,145.62,19.14,HIT,top_up_by_card_charge,0.775,card_payment_fee_charged,complex,2
+30,"How do I update my registered personal information, phone number, and address?",227.82,215.68,12.14,HIT,edit_personal_details,0.854,lost_or_stolen_phone,complex,2
+31,Which ATMs can I use without paying an out-of-network surcharge fee?,138.74,124.5,14.24,HIT,atm_support,0.876,declined_cash_withdrawal,complex,2
+32,Why did the ATM decline my cash withdrawal attempt today?,139.37,126.28,13.09,HIT,declined_cash_withdrawal,0.834,declined_cash_withdrawal,complex,4
+33,Why is my ATM cash withdrawal still listed as a pending transaction?,150.21,134.48,15.73,HIT,pending_cash_withdrawal,0.841,declined_cash_withdrawal,complex,3
+34,What foreign fiat currencies and card types do you currently support?,269.98,250.63,19.35,HIT,supported_cards_and_currencies,0.886,fiat_currency_support,complex,1
+35,What is your current foreign exchange rate for converting USD to EUR?,148.63,136.63,12.0,HIT,exchange_rate,0.899,card_payment_wrong_exchange_rate,complex,2
+36,What fees do you charge for currency exchange transactions?,140.88,129.02,11.86,HIT,exchange_charge,0.97,exchange_charge,complex,2
+37,How do I convert currency directly inside the mobile banking app?,127.57,115.3,12.27,HIT,exchange_via_app,0.751,card_payment_wrong_exchange_rate,complex,2
+38,In which countries can I use my card for purchases while traveling?,133.19,117.45,15.74,HIT,country_support,0.822,country_support,complex,1
+39,Where and which merchant terminals accept my card internationally?,276.53,259.27,17.26,HIT,card_acceptance,0.7,unable_to_verify_identity,complex,1
+40,Can I order a spare backup physical card to keep at home?,152.1,135.32,16.78,HIT,getting_spare_card,0.79,getting_spare_card,complex,2
+41,I forgot my mobile banking passcode and need to regain access to my account.,436.19,423.53,12.66,HIT,passcode_forgotten,0.739,lost_or_stolen_phone,complex,4
+42,How do I complete and submit my identity verification documents?,236.09,223.76,12.33,HIT,verify_my_identity,0.831,pending_top_up,complex,4
+43,Why do I need to verify my identity with a photo ID and proof of address?,258.18,245.33,12.85,HIT,why_verify_identity,0.828,unable_to_verify_identity,complex,3
+44,What is the minimum age requirement to open an independent checking account?,155.09,134.76,20.33,HIT,age_limit,0.858,age_limit,simple,1
+45,What are the eligibility criteria and documents required for a personal loan?,231.4,217.7,13.7,HIT,personal_loan_eligibility,1.0,age_limit,complex,1
+46,How do I open a fixed deposit account and what are the current interest rates?,233.36,220.32,13.04,HIT,open_fixed_deposit,0.987,balance_not_updated_after_cheque_or_cash_deposit,complex,1
+47,How can someone outside the country send money directly to my account?,149.04,136.58,12.46,HIT,receiving_money,0.724,receiving_money,complex,2
+48,"My virtual card is being declined on subscription websites, how do I fix this?",132.42,119.75,12.67,HIT,virtual_card_not_working,0.784,getting_virtual_card,simple,3
+49,How do I link an external debit card to my primary checking account?,139.46,124.63,14.83,HIT,card_linking,0.683,direct_debit_payment_not_recognised,complex,2
+50,What should I do if I suspect an unauthorized transaction on my bank statement?,158.46,146.19,12.27,HIT,card_linking,0.614,compromised_card,complex,2

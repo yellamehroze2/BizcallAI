@@ -1,0 +1,26 @@
+pipeline,index,query,ground_truth_sub_intents,addressed_sub_intents,icr_percent,pipeline_turns,baseline_turns,single_pass_latency_ms,multi_hop_latency_ms,single_pass_tokens,multi_hop_tokens,toe_latency_factor
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),1,Block my lost debit card immediately and tell me the minimum age for a junior account.,2,2,100.0,1,2.5,25655,64137,221,524,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),2,How do I activate my new debit card and what is the procedure to change the PIN?,2,2,100.0,1,2.5,10665,26662,353,838,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),3,Why was my card payment declined and how do I enable international transactions while traveling?,2,2,100.0,1,2.5,11254,28135,371,881,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),4,Can I cancel a transfer I just sent and why was I charged an extra transfer fee?,2,2,100.0,1,2.5,6798,16995,349,828,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),5,My contactless payment isn't working and how do I order a replacement physical card?,2,2,100.0,1,2.5,17394,43485,375,890,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),6,How do I set up automatic top-up and what are the daily top-up limits?,2,2,100.0,1,2.5,9113,22782,246,584,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),7,I forgot my passcode to log in and my PIN is also blocked at the ATM.,2,2,100.0,1,2.5,14060,35150,308,731,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),8,Do you support Apple Pay or Google Pay and what foreign currencies do you support?,2,2,100.0,1,2.5,10393,25982,234,555,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),9,How do I open a fixed deposit account and what are the eligibility criteria for a personal loan?,2,2,100.0,1,2.5,13560,33900,203,482,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),10,When will my new card arrive in the mail and how do I link it to my account?,2,2,100.0,1,2.5,5957,14892,77,182,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),11,How do I exchange currency in the mobile app and what are the exchange fees charged?,2,2,100.0,1,2.5,8594,21485,434,1030,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),12,Can someone send me money via bank transfer and how long do transfers usually take?,2,2,100.0,1,2.5,4486,11215,320,760,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),13,How do I create a disposable virtual card and what are the spending limits on it?,2,2,100.0,1,2.5,9823,24557,373,885,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),14,Why did the ATM decline my cash withdrawal and which ATMs can I use without a surcharge fee?,2,2,100.0,1,2.5,6703,16757,394,935,2.5
+Banking SLM Pipeline (DistilBERT + FAISS + Gemma-2B),15,"I deposited a check yesterday but balance hasn't updated, and I also want to update my registered address.",2,2,100.0,1,2.5,8111,20277,275,653,2.5
+Marketing SLM Pipeline (4-Para Parallel Synthesis),1,Pitch BizCall AI to private dental practices emphasizing 38% manual overhead reduction and offering a 14-day zero-risk pilot.,3,2,66.67,2,3.5,9527,33344,124,412,3.5
+Marketing SLM Pipeline (4-Para Parallel Synthesis),2,Draft an outbound pitch for commercial real estate brokerages addressing legacy IVR fragmentation and proposing a 20-minute executive briefing.,3,3,100.0,1,3.5,8102,28357,323,1073,3.5
+Marketing SLM Pipeline (4-Para Parallel Synthesis),3,"Pitch our platform to automotive dealerships losing after-hours leads, highlight 2.4x conversion improvement, and invite them to a live demo.",3,3,100.0,1,3.5,8417,29459,293,974,3.5
+Marketing SLM Pipeline (4-Para Parallel Synthesis),4,"Create an enterprise pitch for corporate law firms addressing intake delays, highlighting sub-second voice latency, and offering full production pilot access.",3,0,0.0,4,3.5,62074,217259,27,89,3.5
+Marketing SLM Pipeline (4-Para Parallel Synthesis),5,"Address the objection that enterprise teams prefer human call agents, demonstrate our 47% acceleration in approval cycles, and invite the CTO to a pilot.",3,0,0.0,4,3.5,62052,217182,31,103,3.5
+Marketing SLM Pipeline (4-Para Parallel Synthesis),6,"Pitch BizCall AI to e-commerce brands with seasonal spikes, prove seamless CRM integration with Salesforce and HubSpot, and close with a zero-contract pilot.",3,0,0.0,4,3.5,62057,217199,29,96,3.5
+Marketing SLM Pipeline (4-Para Parallel Synthesis),7,"Draft a cold email to freight logistics dispatchers solving missed emergency calls, cutting operational drag by 30%, and proposing an executive briefing.",3,0,0.0,4,3.5,62045,217157,28,93,3.5
+Marketing SLM Pipeline (4-Para Parallel Synthesis),8,"Pitch our voice AI to property management firms managing tenant requests, proving bi-directional CRM sync and offering an immediate 14-day trial.",3,0,0.0,4,3.5,62096,217336,27,89,3.5
+Marketing SLM Pipeline (4-Para Parallel Synthesis),9,"Write an enterprise pitch to healthcare clinics addressing data privacy concerns, detailing our SOC-2 compliant command layer, and offering a pilot.",3,0,0.0,4,3.5,62057,217199,27,89,3.5
+Marketing SLM Pipeline (4-Para Parallel Synthesis),10,Pitch BizCall AI against legacy telecom contracts by proving complete ROI within six months and offering an executive consultation session.,3,0,0.0,4,3.5,62070,217245,26,86,3.5

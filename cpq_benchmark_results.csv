@@ -1,0 +1,6 @@
+pipeline,index,query,input_tokens,output_tokens,total_tokens,latency_ms
+Banking & Financial SLM Pipeline,1,How do I activate my new debit card that arrived in the mail today?,424,169,593,12464
+Banking & Financial SLM Pipeline,2,"I lost my card yesterday, how do I freeze it immediately to prevent unauthorized charges?",426,155,581,9248
+Banking & Financial SLM Pipeline,3,What is the procedure to change the PIN on my debit card through the app or ATM?,960,350,1310,14209
+Banking & Financial SLM Pipeline,4,Can I cancel an outgoing bank transfer that I submitted five minutes ago?,657,259,916,4708
+Banking & Financial SLM Pipeline,5,How do I open a fixed deposit account and what are the current interest rates and minimums?,559,243,802,7351

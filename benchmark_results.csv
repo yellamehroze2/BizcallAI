@@ -1,0 +1,101 @@
+index,query,status,client_latency_ms,server_latency_ms,network_diff_ms,hardware,complexity,primary_intent
+1,How do I freeze my debit card immediately after suspicious activity?,200 OK,26673.94,24586,2087.94,Nvidia A100 ZeroGPU,complex,compromised_card
+2,"I lost my credit card while traveling abroad, how can I request an emergency replacement?",200 OK,17835.77,15778,2057.77,Nvidia A100 ZeroGPU,complex,supported_cards_and_currencies
+3,What is the procedure to change the PIN on my debit card?,200 OK,13802.98,11740,2062.98,Nvidia A100 ZeroGPU,complex,change_pin
+4,Can I temporarily increase my daily ATM withdrawal limit?,200 OK,4888.56,2839,2049.56,Nvidia A100 ZeroGPU,complex,declined_cash_withdrawal
+5,Why was my card declined when making an online purchase?,200 OK,6267.18,4203,2064.18,Nvidia A100 ZeroGPU,simple,declined_card_payment
+6,How do I activate my newly issued contactless chip card?,200 OK,8263.22,6177,2086.22,Nvidia A100 ZeroGPU,simple,activate_my_card
+7,Can I enable international transactions on my credit card through the app?,200 OK,8368.6,6304,2064.6,Nvidia A100 ZeroGPU,complex,supported_cards_and_currencies
+8,What should I do if the ATM swallowed my debit card?,200 OK,8175.43,6101,2074.43,Nvidia A100 ZeroGPU,complex,card_swallowed
+9,How do I report a stolen credit card over the weekend?,200 OK,8136.19,6077,2059.19,Nvidia A100 ZeroGPU,complex,compromised_card
+10,Can I set custom spending limits on supplementary cards for my children?,200 OK,7600.51,5562,2038.51,Nvidia A100 ZeroGPU,complex,getting_spare_card
+11,How long does it take for a replacement debit card to arrive by mail?,200 OK,5896.44,3850,2046.44,Nvidia A100 ZeroGPU,complex,direct_debit_payment_not_recognised
+12,Is there a fee for requesting an expedited replacement card?,200 OK,5571.98,3509,2062.98,Nvidia A100 ZeroGPU,complex,card_payment_fee_charged
+13,How can I generate a virtual card number for one-time online shopping?,200 OK,11180.64,9108,2072.64,Nvidia A100 ZeroGPU,complex,getting_virtual_card
+14,Can I lock my card for online payments while keeping in-store purchases enabled?,200 OK,8584.0,6505,2079.0,Nvidia A100 ZeroGPU,complex,compromised_card
+15,How do I dispute a double charge that appeared on my monthly card statement?,200 OK,8980.58,6901,2079.58,Nvidia A100 ZeroGPU,complex,card_payment_fee_charged
+16,What is my current available balance and ledger balance?,200 OK,7683.7,5594,2089.7,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_bank_transfer
+17,How do I open a high-yield savings account online?,200 OK,9498.02,7427,2071.02,Nvidia A100 ZeroGPU,complex,supported_cards_and_currencies
+18,What are the minimum daily balance requirements to waive the monthly maintenance fee?,200 OK,5034.05,2970,2064.05,Nvidia A100 ZeroGPU,complex,card_payment_fee_charged
+19,How do I set up recurring automatic deposits from my checking account to savings?,200 OK,10613.0,8545,2068.0,Nvidia A100 ZeroGPU,complex,cash_withdrawal_not_recognised
+20,What documents are needed to open a joint bank account?,200 OK,7599.59,5539,2060.59,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+21,How can I download my bank statements for the last six months as a PDF?,200 OK,6664.67,4597,2067.67,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+22,Can I close an unused checking account online without visiting a branch?,200 OK,9885.94,7835,2050.94,Nvidia A100 ZeroGPU,complex,lost_or_stolen_phone
+23,What is the difference between an available balance and a pending transaction?,200 OK,5149.03,3090,2059.03,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_bank_transfer
+24,How do I update my registered residential address and phone number?,200 OK,7856.91,5789,2067.91,Nvidia A100 ZeroGPU,complex,unable_to_verify_identity
+25,Why did I get charged an overdraft fee if I had overdraft protection enabled?,200 OK,6686.27,4645,2041.27,Nvidia A100 ZeroGPU,complex,card_payment_fee_charged
+26,Can I open a custodial savings account for a minor?,200 OK,8411.97,6364,2047.97,Nvidia A100 ZeroGPU,complex,beneficiary_not_allowed
+27,How do I link an external bank account to transfer funds?,200 OK,8558.57,6492,2066.57,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_bank_transfer
+28,What is the daily cutoff time for deposits to reflect on the same business day?,200 OK,4771.14,2707,2064.14,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+29,How do I set up balance alerts via SMS or push notifications?,200 OK,8670.63,6619,2051.63,Nvidia A100 ZeroGPU,complex,lost_or_stolen_phone
+30,Can I switch my checking account to a student checking account?,200 OK,11536.65,9476,2060.65,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+31,What is the maximum limit for domestic wire transfers per day?,200 OK,5287.37,3247,2040.37,Nvidia A100 ZeroGPU,complex,transfer_fee_charged
+32,How do I initiate an international wire transfer using a SWIFT code?,200 OK,10017.55,7957,2060.55,Nvidia A100 ZeroGPU,complex,transfer_fee_charged
+33,How long does an ACH transfer take to settle between two different banks?,200 OK,6130.23,4079,2051.23,Nvidia A100 ZeroGPU,complex,transfer_not_received_by_recipient
+34,Can I schedule a future-dated bill payment through online banking?,200 OK,8941.53,6892,2049.53,Nvidia A100 ZeroGPU,complex,declined_card_payment
+35,What information do I need to receive funds via direct deposit?,200 OK,5227.99,3166,2061.99,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+36,Can I cancel a scheduled recurring transfer that hasn't processed yet?,200 OK,7152.08,5090,2062.08,Nvidia A100 ZeroGPU,complex,failed_transfer
+37,Are there any fees for sending money via peer-to-peer instant transfers?,200 OK,4918.83,2841,2077.83,Nvidia A100 ZeroGPU,complex,transfer_fee_charged
+38,How do I verify micro-deposits sent to an external linked account?,200 OK,8974.52,6908,2066.52,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+39,Why is my incoming wire transfer still pending after 48 hours?,200 OK,6098.38,4038,2060.38,Nvidia A100 ZeroGPU,complex,transfer_not_received_by_recipient
+40,What is the daily limit for mobile check deposits?,200 OK,5122.58,3069,2053.58,Nvidia A100 ZeroGPU,complex,declined_cash_withdrawal
+41,How do I endorse the back of a check for mobile deposit?,200 OK,10534.29,8490,2044.29,Nvidia A100 ZeroGPU,complex,cash_withdrawal_not_recognised
+42,Can I send an international wire in foreign currency or only in USD?,200 OK,6079.83,4016,2063.83,Nvidia A100 ZeroGPU,complex,card_payment_wrong_exchange_rate
+43,How do I request a formal proof of transfer or wire confirmation receipt?,200 OK,7766.99,5716,2050.99,Nvidia A100 ZeroGPU,complex,failed_transfer
+44,Can I set up automatic utility bill payments using my routing and account number?,200 OK,9358.41,7297,2061.41,Nvidia A100 ZeroGPU,complex,declined_card_payment
+45,How do I dispute an unauthorized peer-to-peer payment transfer?,200 OK,8723.59,6645,2078.59,Nvidia A100 ZeroGPU,complex,compromised_card
+46,What are the eligibility requirements and minimum credit score for a personal loan?,200 OK,11269.96,9202,2067.96,Nvidia A100 ZeroGPU,complex,age_limit
+47,What is the current interest rate and APR for a 30-year fixed mortgage?,200 OK,5109.18,3047,2062.18,Nvidia A100 ZeroGPU,complex,card_payment_wrong_exchange_rate
+48,How do I apply for a home equity line of credit (HELOC)?,200 OK,11492.74,9426,2066.74,Nvidia A100 ZeroGPU,complex,supported_cards_and_currencies
+49,Can I make extra principal payments on my auto loan without paying a prepayment penalty?,200 OK,6595.61,4524,2071.61,Nvidia A100 ZeroGPU,complex,card_payment_fee_charged
+50,How do I request a credit limit increase on my primary credit card?,200 OK,8772.37,6716,2056.37,Nvidia A100 ZeroGPU,complex,supported_cards_and_currencies
+51,What documents are needed for self-employed individuals applying for a mortgage?,200 OK,9712.52,7656,2056.52,Nvidia A100 ZeroGPU,complex,supported_cards_and_currencies
+52,How does pre-approval for an auto loan work and how long is it valid?,200 OK,8075.99,6017,2058.99,Nvidia A100 ZeroGPU,complex,request_refund
+53,Can I consolidate my existing credit card balances into a lower-interest personal loan?,200 OK,10449.98,8394,2055.98,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+54,What happens if I miss a loan payment due date by three days?,200 OK,7408.64,5352,2056.64,Nvidia A100 ZeroGPU,simple,pending_card_payment
+55,How can I calculate my monthly mortgage payment including property tax and escrow?,200 OK,9326.75,7250,2076.75,Nvidia A100 ZeroGPU,complex,card_payment_fee_charged
+56,Can I refinance my auto loan to get a lower interest rate?,200 OK,12081.17,10028,2053.17,Nvidia A100 ZeroGPU,complex,request_refund
+57,How do I get a lien release letter once my car loan is paid off?,200 OK,9889.88,7821,2068.88,Nvidia A100 ZeroGPU,complex,request_refund
+58,What is the debt-to-income ratio requirement for an FHA loan?,200 OK,4465.21,2413,2052.21,Nvidia A100 ZeroGPU,complex,verify_source_of_funds
+59,How can I set up autopay for my mortgage to receive an interest rate discount?,200 OK,8291.41,6231,2060.41,Nvidia A100 ZeroGPU,complex,automatic_top_up
+60,Can I defer a personal loan payment in case of unexpected financial hardship?,200 OK,7807.6,5745,2062.6,Nvidia A100 ZeroGPU,complex,request_refund
+61,What are the current interest rates and terms for a 12-month certificate of deposit (CD)?,200 OK,8169.22,6105,2064.22,Nvidia A100 ZeroGPU,complex,card_payment_wrong_exchange_rate
+62,What is the penalty for withdrawing funds from a fixed deposit before the maturity date?,200 OK,7912.42,5824,2088.42,Nvidia A100 ZeroGPU,complex,declined_cash_withdrawal
+63,Can I set my CD to automatically renew upon reaching maturity?,200 OK,7962.8,5889,2073.8,Nvidia A100 ZeroGPU,complex,activate_my_card
+64,"Is my certificate of deposit insured by the FDIC up to $250,000?",200 OK,8115.8,6055,2060.8,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+65,How do I open an individual retirement account (IRA) through my online banking?,200 OK,8069.72,5992,2077.72,Nvidia A100 ZeroGPU,complex,declined_cash_withdrawal
+66,What is the difference between a traditional IRA and a Roth IRA?,200 OK,7938.49,5870,2068.49,Nvidia A100 ZeroGPU,simple,supported_cards_and_currencies
+67,Can I transfer an existing 401k from a previous employer into an IRA here?,200 OK,7845.92,5764,2081.92,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+68,How is interest compounded on a money market deposit account?,200 OK,8104.1,6035,2069.1,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+69,What is the minimum deposit required to open a 5-year fixed deposit?,200 OK,7935.44,5867,2068.44,Nvidia A100 ZeroGPU,simple,balance_not_updated_after_cheque_or_cash_deposit
+70,Can I add funds to an existing certificate of deposit during its term?,200 OK,7803.48,5747,2056.48,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+71,How do I assign a primary and secondary beneficiary to my deposit accounts?,200 OK,7840.69,5782,2058.69,Nvidia A100 ZeroGPU,complex,why_verify_identity
+72,Are interest earnings on fixed deposits subject to annual tax reporting?,200 OK,7757.71,5709,2048.71,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+73,Can I pledge my fixed deposit as collateral for a secured personal loan?,200 OK,8306.36,6253,2053.36,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+74,"How do I receive interest payouts: monthly, quarterly, or at maturity?",200 OK,7884.94,5829,2055.94,Nvidia A100 ZeroGPU,complex,request_refund
+75,What happens to my certificate of deposit if the maturity date falls on a bank holiday?,200 OK,7917.59,5854,2063.59,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+76,How do I reset my online banking password if I forgot my username?,200 OK,8017.92,5939,2078.92,Nvidia A100 ZeroGPU,complex,passcode_forgotten
+77,How do I enable two-factor biometric authentication on the mobile banking app?,200 OK,8073.23,6015,2058.23,Nvidia A100 ZeroGPU,complex,unable_to_verify_identity
+78,Why am I not receiving the one-time verification passcode (OTP) on my phone?,200 OK,7758.98,5698,2060.98,Nvidia A100 ZeroGPU,complex,lost_or_stolen_phone
+79,Can I access my mobile banking account while traveling in another country?,200 OK,7878.81,5827,2051.81,Nvidia A100 ZeroGPU,complex,lost_or_stolen_phone
+80,How do I register a new device to access my online banking profile?,200 OK,7793.78,5731,2062.78,Nvidia A100 ZeroGPU,complex,lost_or_stolen_phone
+81,What should I do if I suspect someone has logged into my online banking account?,200 OK,7941.49,5861,2080.49,Nvidia A100 ZeroGPU,complex,lost_or_stolen_phone
+82,How can I view which devices currently have active sessions on my account?,200 OK,7774.66,5729,2045.66,Nvidia A100 ZeroGPU,complex,lost_or_stolen_phone
+83,Why was my online banking account locked after three incorrect password attempts?,200 OK,7802.95,5764,2038.95,Nvidia A100 ZeroGPU,complex,passcode_forgotten
+84,How do I update my two-factor authentication mobile phone number?,200 OK,7876.12,5828,2048.12,Nvidia A100 ZeroGPU,simple,verify_top_up
+85,Is my financial data encrypted when accessing the app over public Wi-Fi?,200 OK,7940.09,5893,2047.09,Nvidia A100 ZeroGPU,complex,lost_or_stolen_phone
+86,Can I use Face ID or Touch ID to approve outgoing transactions?,200 OK,7810.99,5767,2043.99,Nvidia A100 ZeroGPU,complex,unable_to_verify_identity
+87,How do I sign up for e-statements to stop receiving paper statements in the mail?,200 OK,8686.3,6629,2057.3,Nvidia A100 ZeroGPU,complex,lost_or_stolen_phone
+88,What browser versions are supported for secure online banking access?,200 OK,7636.68,5601,2035.68,Nvidia A100 ZeroGPU,complex,getting_virtual_card
+89,How do I report a suspicious phishing email claiming to be from the bank?,200 OK,8038.6,5997,2041.6,Nvidia A100 ZeroGPU,complex,lost_or_stolen_phone
+90,Can I link multiple user profiles to a single mobile banking application?,200 OK,7643.53,5601,2042.53,Nvidia A100 ZeroGPU,complex,lost_or_stolen_phone
+91,What documentation is required to open a commercial business checking account?,200 OK,7715.24,5647,2068.24,Nvidia A100 ZeroGPU,complex,verify_my_identity
+92,How do I add an authorized signer or manager to my corporate business account?,200 OK,7870.6,5803,2067.6,Nvidia A100 ZeroGPU,complex,transfer_not_received_by_recipient
+93,What are the fees associated with merchant credit card processing services?,200 OK,7851.69,5779,2072.69,Nvidia A100 ZeroGPU,complex,card_payment_fee_charged
+94,Can a business checking account have sub-accounts for tax and payroll reserves?,200 OK,8240.56,6189,2051.56,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+95,What are the daily ACH origination limits for business payroll processing?,200 OK,7933.05,5857,2076.05,Nvidia A100 ZeroGPU,simple,receiving_money
+96,How do I order a new box of personalized business checks?,200 OK,7783.86,5748,2035.86,Nvidia A100 ZeroGPU,complex,balance_not_updated_after_cheque_or_cash_deposit
+97,Where is the nearest branch location that offers notary and safe deposit box services?,200 OK,8109.32,6040,2069.32,Nvidia A100 ZeroGPU,complex,beneficiary_not_allowed
+98,What are the bank's customer service operating hours during public holidays?,200 OK,7843.06,5762,2081.06,Nvidia A100 ZeroGPU,complex,declined_cash_withdrawal
+99,How do I schedule an in-person appointment with a personal banker at my local branch?,200 OK,9276.28,7225,2051.28,Nvidia A100 ZeroGPU,complex,transfer_not_received_by_recipient
+100,What is the procedure for closing a business account and transferring remaining funds?,200 OK,8174.6,6128,2046.6,Nvidia A100 ZeroGPU,complex,declined_cash_withdrawal

@@ -1,0 +1,32 @@
+# Gemma-2B Banking & Sales Assistant
+# Fine-tuned on banking and sales conversation data
+
+FROM D:/intent-detector-banking/ollama_models/gemma-2b-banking-q4_k_m.gguf
+
+
+# Generation parameters (calibrated for grounded banking responses)
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.1
+PARAMETER num_ctx 2048
+PARAMETER num_predict 300
+
+# Stop sequences
+PARAMETER stop "### Instruction:"
+PARAMETER stop "<|end|>"
+PARAMETER stop "</s>"
+
+# System prompt
+SYSTEM """You are a professional banking and sales assistant. You provide accurate, 
+helpful responses about banking products, account inquiries, loan applications, 
+and sales-related questions. Use only the verified policy context when provided.
+Keep your responses focussed."""
+
+# Prompt template (includes {{ .System }} slot so injected RAG/system context is never dropped)
+TEMPLATE """### Instruction:
+{{ if .System }}{{ .System }}
+
+{{ end }}{{ .Prompt }}
+
+### Response:
+"""
