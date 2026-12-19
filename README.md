@@ -24,39 +24,65 @@ Official code, evaluation scripts, knowledge base, and benchmark artifacts for *
 ## 🏗️ System Architecture
 
 ```mermaid
-flowchart TD
-    Q["User Query (q)"] --> NORM["Lexical Normalization & Cleaning"]
-    NORM --> SPLIT["Hybrid Clause Splitter\n(Punctuation + Clause Transitions + 7 Conjunctions)"]
-    SPLIT --> ROUTER["DistilBERT Intent Router\n(Banking77, T = 0.96, Top-k = 5)"]
-    ROUTER --> GUARD["Semantic Merge Guard & Critical-Keyword Overrides"]
-    GUARD --> COMP{"Complexity C(q)"}
+flowchart TB
+    subgraph ARCH["Architecture Pipeline"]
+        direction TB
 
-    COMP -->|"Simple (|U| = 1, I_simple)"| FAST["Direct FAISS Policy Lookup\n(Fast Path)"]
-    FAST --> OUT["Final Banking Response (y)"]
+        subgraph S1["1. Intake, Boundary-Guarded Routing & Safety"]
+            direction TB
+            Q["User Query (q)"] --> NORM["Lexical Normalization & Cleaning"]
+            NORM --> SPLIT["Hybrid Clause Splitter\n(Punctuation + Conjunctions)"]
+            SPLIT --> ROUTER["DistilBERT Intent Router\n(T = 0.96, Top-k = 5)"]
+            ROUTER --> GUARD["Semantic Guard & Critical-Keyword Overrides"]
+            GUARD --> COMP{"Complexity C(q)"}
+        end
 
-    COMP -->|"Complex (|U| >= 2 or I_complex)"| RAG["FAISS Semantic RAG\n(all-MiniLM-L6-v2, Cosine Sim)"]
-    COMP -->|"Complex"| SLM["Gemma-2B PEFT / LoRA\n(Local Domain Draft)"]
+        subgraph S2["2. Dual-Stream Grounding & Synthesis"]
+            direction TB
+            RAG["FAISS Semantic RAG\n(all-MiniLM-L6-v2, Cosine)"]
+            SLM["Gemma-2B PEFT / LoRA\n(Local Domain Draft)"]
+            FUSION["Dual-Stream Knowledge Fusion\n(q | Policy | Draft)"]
+            FAST["Direct FAISS Policy\nLookup (Fast Path)"]
 
-    RAG --> FUSION["Dual-Stream Knowledge Fusion\n(q + Retrieved Policy + Local Draft)"]
-    SLM --> FUSION
+            RAG --> FUSION
+            SLM --> FUSION
+        end
 
-    FUSION --> GROQ_CHECK{"Groq Cloud Active?\n(<= 9.0 s timeout)"}
-    GROQ_CHECK -->|"Yes"| REFINE["Groq Cloud Refinement\n(openai/gpt-oss-20b, T = 0.2)"]
-    GROQ_CHECK -->|"No / Timeout"| FALLBACK["Local SLM Draft Fallback\n(Zero-Downtime Grounded Response)"]
+        subgraph S3["3. Fault-Tolerant Execution & Output"]
+            direction TB
+            GROQ_CHECK{"Groq Cloud Active?\n(<= 9.0 s)"}
+            REFINE["Groq Cloud Refinement\n(gpt-oss-20b, T = 0.2)"]
+            FALLBACK["Local SLM Draft\nFallback"]
+            OUT["Final Banking Response (y)"]
 
-    REFINE --> OUT
-    FALLBACK --> OUT
-```
+            GROQ_CHECK -->|"Yes"| REFINE
+            GROQ_CHECK -->|"No / Timeout"| FALLBACK
+            REFINE --> OUT
+            FALLBACK --> OUT
+        end
 
-### Multi-Intent Complexity Routing Logic
+        COMP -->|"Complex"| RAG
+        COMP -->|"Complex"| SLM
+        COMP -->|"Simple (|U|=1 and simple)"| FAST
+        FUSION --> GROQ_CHECK
+        FAST --> OUT
+    end
 
-```mermaid
-flowchart LR
-    U["Candidate Intents U"] --> C1{"|U| >= 2 or |U| = 0"}
-    C1 -->|"Yes"| CX["COMPLEX\n(FAISS RAG + Gemma-2B + Groq)"]
-    C1 -->|"No (|U| = 1)"| C2{"U in I_complex (23 intents)?"}
-    C2 -->|"Yes"| CX
-    C2 -->|"No (U in I_simple, 54 intents)"| SP["SIMPLE\n(Direct FAISS Fast Path)"]
+    subgraph TRACE["Illustrative Compound Query Trace"]
+        direction TB
+        E0["Input Query"] --> E1["&quot;Um, I lost my card, and there's\na payment I don't recognise.&quot;"]
+        E1 --> E2["s1: &quot;I lost my card&quot;\ns2: &quot;there's a payment I don't recognise&quot;"]
+        E2 --> E3["s1 -> lost_or_stolen_card\ns2 -> card_payment_not_recognised"]
+        E3 --> E4["Security terms detected: both\nintents prioritised as high-risk"]
+        E4 --> E5["Check the number of intents, |U|\nHere |U| = 2"]
+        E5 -->|"If |U| >= 2: Complex"| E6["Retrieve lost-card and disputed-payment\npolicies; Gemma writes a local draft"]
+        E5 -->|"If |U| = 1 and simple"| ESIMPLE["Direct FAISS Policy\nLookup (Fast Path)\nNo Gemma or cloud call"]
+        E6 --> E7["Combine query, retrieved policies\nand draft into one prompt"]
+        E7 --> E8["Cloud responds within 9.0 s -> Yes"]
+        E8 --> E9["Cloud model refines the draft\n(on timeout, the draft is returned)"]
+        E9 --> E10["&quot;Please block your card now, then report\nthe unrecognised payment so it can be reviewed.&quot;"]
+        ESIMPLE --> E10
+    end
 ```
 
 ---
@@ -151,7 +177,7 @@ pip install -r requirements.txt
 ```
 
 ### 2. Restore Heavy Model Weights (from Zenodo)
-Download `model.safetensors` from Zenodo (`[Insert Zenodo DOI Link Here]`) and place it in:
+Download `model.safetensors` from Zenodo (**https://zenodo.org/records/24632809**) and place it in:
 ```text
 intent_detection_model/model.safetensors
 ```
