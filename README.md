@@ -1,10 +1,10 @@
 # Guardrailed Multi-Intent Routing and Hybrid SLM–Cloud Synthesis for Reliable, Safe Banking Conversational AI
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
-[![Router](https://img.shields.io/badge/Router-DistilBERT%20(Banking77)-orange.svg)](#-system-architecture)
-[![RAG](https://img.shields.io/badge/RAG-FAISS%20%2B%20MiniLM-green.svg)](#-system-architecture)
-[![Local SLM](https://img.shields.io/badge/Local%20SLM-Gemma--2B%20LoRA-purple.svg)](#-system-architecture)
-[![Cloud Refinement](https://img.shields.io/badge/Cloud%20Refine-Groq%20gpt--oss--20b-red.svg)](#-system-architecture)
+[![Router](https://img.shields.io/badge/Router-DistilBERT%20(Banking77)-orange.svg)](#️-system-architecture)
+[![RAG](https://img.shields.io/badge/RAG-FAISS%20%2B%20MiniLM-green.svg)](#️-system-architecture)
+[![Local SLM](https://img.shields.io/badge/Local%20SLM-Gemma--2B%20LoRA-purple.svg)](#️-system-architecture)
+[![Cloud Refinement](https://img.shields.io/badge/Cloud%20Refine-Groq%20gpt--oss--20b-red.svg)](#️-system-architecture)
 
 Official code, evaluation scripts, knowledge base, and benchmark artifacts for **"Guardrailed Multi-Intent Routing and Hybrid SLM–Cloud Synthesis for Reliable, Safe Banking Conversational AI"**.
 
@@ -21,73 +21,87 @@ Official code, evaluation scripts, knowledge base, and benchmark artifacts for *
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```mermaid
 flowchart TB
     subgraph ARCH["Architecture Pipeline"]
-        direction TB
-
-        subgraph S1["1. Intake, Boundary-Guarded Routing & Safety"]
-            direction TB
-            Q["User Query (q)"] --> NORM["Lexical Normalization & Cleaning"]
-            NORM --> SPLIT["Hybrid Clause Splitter\n(Punctuation + Conjunctions)"]
-            SPLIT --> ROUTER["DistilBERT Intent Router\n(T = 0.96, Top-k = 5)"]
-            ROUTER --> GUARD["Semantic Guard & Critical-Keyword Overrides"]
+        subgraph S1["1. Intake, Boundary-Guarded Routing and Safety"]
+            Q["User Query (q)"] --> NORM["Lexical Normalization and Cleaning"]
+            NORM --> SPLIT["Hybrid Clause Splitter<br/>(Punctuation + Conjunctions)"]
+            SPLIT --> ROUTER["DistilBERT Intent Router<br/>(T = 0.96, Top-k = 5)"]
+            ROUTER --> GUARD["Semantic Guard and Critical-Keyword Overrides"]
             GUARD --> COMP{"Complexity C(q)"}
         end
 
-        subgraph S2["2. Dual-Stream Grounding & Synthesis"]
-            direction TB
-            RAG["FAISS Semantic RAG\n(all-MiniLM-L6-v2, Cosine)"]
-            SLM["Gemma-2B PEFT / LoRA\n(Local Domain Draft)"]
-            FUSION["Dual-Stream Knowledge Fusion\n(q | Policy | Draft)"]
-            FAST["Direct FAISS Policy\nLookup (Fast Path)"]
-
+        subgraph S2["2. Dual-Stream Grounding and Synthesis"]
+            RAG["FAISS Semantic RAG<br/>(all-MiniLM-L6-v2, Cosine)"]
+            SLM["Gemma-2B PEFT / LoRA<br/>(Local Domain Draft)"]
+            FUSION["Dual-Stream Knowledge Fusion<br/>(q + Policy + Draft)"]
             RAG --> FUSION
             SLM --> FUSION
         end
 
-        subgraph S3["3. Fault-Tolerant Execution & Output"]
-            direction TB
-            GROQ_CHECK{"Groq Cloud Active?\n(<= 9.0 s)"}
-            REFINE["Groq Cloud Refinement\n(gpt-oss-20b, T = 0.2)"]
-            FALLBACK["Local SLM Draft\nFallback"]
+        subgraph S3["3. Fault-Tolerant Execution and Output"]
+            GROQ_CHECK{"Groq Cloud Active?<br/>(under 9.0 s)"}
+            REFINE["Groq Cloud Refinement<br/>(gpt-oss-20b, T = 0.2)"]
+            FALLBACK["Local SLM Draft<br/>Fallback"]
             OUT["Final Banking Response (y)"]
-
             GROQ_CHECK -->|"Yes"| REFINE
             GROQ_CHECK -->|"No / Timeout"| FALLBACK
             REFINE --> OUT
             FALLBACK --> OUT
         end
 
+        FAST["Direct FAISS Policy<br/>Lookup (Fast Path)"]
+
         COMP -->|"Complex"| RAG
         COMP -->|"Complex"| SLM
-        COMP -->|"Simple (|U|=1 and simple)"| FAST
+        COMP -->|"Simple: #124;U#124; = 1 and simple"| FAST
         FUSION --> GROQ_CHECK
         FAST --> OUT
     end
 
+    classDef box fill:#f2f2f2,stroke:#333,color:#000;
+    classDef dec fill:#ffffff,stroke:#333,color:#000;
+    class Q,NORM,SPLIT,ROUTER,GUARD,RAG,SLM,FUSION,REFINE,FALLBACK,OUT,FAST box;
+    class COMP,GROQ_CHECK dec;
+    style ARCH fill:#ffffff,stroke:#999,stroke-dasharray:5 5
+    style S1 fill:#fafafa,stroke:#666,stroke-dasharray:5 5
+    style S2 fill:#fafafa,stroke:#666,stroke-dasharray:5 5
+    style S3 fill:#fafafa,stroke:#666,stroke-dasharray:5 5
+```
+
+**Illustrative compound query trace**
+
+```mermaid
+flowchart TB
     subgraph TRACE["Illustrative Compound Query Trace"]
-        direction TB
-        E0["Input Query"] --> E1["&quot;Um, I lost my card, and there's\na payment I don't recognise.&quot;"]
-        E1 --> E2["s1: &quot;I lost my card&quot;\ns2: &quot;there's a payment I don't recognise&quot;"]
-        E2 --> E3["s1 -> lost_or_stolen_card\ns2 -> card_payment_not_recognised"]
-        E3 --> E4["Security terms detected: both\nintents prioritised as high-risk"]
-        E4 --> E5["Check the number of intents, |U|\nHere |U| = 2"]
-        E5 -->|"If |U| >= 2: Complex"| E6["Retrieve lost-card and disputed-payment\npolicies; Gemma writes a local draft"]
-        E5 -->|"If |U| = 1 and simple"| ESIMPLE["Direct FAISS Policy\nLookup (Fast Path)\nNo Gemma or cloud call"]
-        E6 --> E7["Combine query, retrieved policies\nand draft into one prompt"]
-        E7 --> E8["Cloud responds within 9.0 s -> Yes"]
-        E8 --> E9["Cloud model refines the draft\n(on timeout, the draft is returned)"]
-        E9 --> E10["&quot;Please block your card now, then report\nthe unrecognised payment so it can be reviewed.&quot;"]
+        E0["Input Query"] --> E1["#quot;Um, I lost my card, and there's<br/>a payment I don't recognise.#quot;"]
+        E1 --> E2["s1: #quot;I lost my card#quot;<br/>s2: #quot;there's a payment I don't recognise#quot;"]
+        E2 --> E3["s1 → lost_or_stolen_card<br/>s2 → card_payment_not_recognised"]
+        E3 --> E4["Security terms detected: both<br/>intents prioritised as high-risk"]
+        E4 --> E5["Check the number of intents, #124;U#124;<br/>Here #124;U#124; = 2"]
+        E5 -->|"If #124;U#124; ≥ 2: Complex"| E6["Retrieve lost-card and disputed-payment<br/>policies; Gemma writes a local draft"]
+        E5 -->|"If #124;U#124; = 1 and simple"| ESIMPLE["Direct FAISS Policy<br/>Lookup (Fast Path)<br/>No Gemma or cloud call"]
+        E6 --> E7["Combine query, retrieved policies<br/>and draft into one prompt"]
+        E7 --> E8["Cloud responds within 9.0 s → Yes"]
+        E8 --> E9["Cloud model refines the draft<br/>(on timeout, the draft is returned)"]
+        E9 --> E10["#quot;Please block your card now, then report<br/>the unrecognised payment so it can be reviewed.#quot;"]
         ESIMPLE --> E10
     end
+
+    classDef box fill:#f2f2f2,stroke:#333,color:#000;
+    class E0,E1,E2,E3,E4,E5,E6,E7,E8,E9,E10,ESIMPLE box;
+    style TRACE fill:#ffffff,stroke:#999,stroke-dasharray:5 5
 ```
+
+
+*Fig. 1: Overview of the proposed safety-hardened, multi-intent banking conversational AI architecture, with an illustrative compound query traced through it, step by step.*
 
 ---
 
-## 📊 Empirical Results Summary
+## Empirical Results Summary
 
 ### 1. DistilBERT Router Classification & Calibration (`Banking77`, *n* = 3,080)
 
@@ -127,7 +141,7 @@ flowchart TB
 
 ---
 
-## 📁 Repository Structure
+## Repository Structure
 
 ```text
 BizcallAI/
@@ -169,7 +183,7 @@ BizcallAI/
 
 ---
 
-## 🚀 Quickstart & Reproducing Experiments
+## Quickstart & Reproducing Experiments
 
 ### 1. Install Dependencies
 ```bash
@@ -210,16 +224,16 @@ python calculate_hybrid_cpq.py
 
 ---
 
-## 📄 Citation
+## Citation
 
 If you use this codebase, benchmark, or model artifacts in your research, please cite:
 
 ```bibtex
 @article{bizcallai_banking_2026,
-  title   = {Guardrailed Multi-Intent Routing and Hybrid SLM--Cloud Synthesis for Reliable, Safe Banking Conversational AI},
-  author  = {Author Name},
+  title       = {Guardrailed Multi-Intent Routing and Hybrid SLM--Cloud Synthesis for Reliable, Safe Banking Conversational AI},
+  author      = {Author Name},
   institution = {COMSATS University Islamabad, Lahore},
-  year    = {2026},
-  url     = {https://github.com/yellamehroze2/BizcallAI}
+  year        = {2026},
+  url         = {https://github.com/yellamehroze2/BizcallAI}
 }
 ```
