@@ -23,81 +23,14 @@ Official code, evaluation scripts, knowledge base, and benchmark artifacts for *
 
 ## System Architecture
 
-```mermaid
-flowchart TB
-    subgraph ARCH["Architecture Pipeline"]
-        subgraph S1["1. Intake, Boundary-Guarded Routing and Safety"]
-            Q["User Query (q)"] --> NORM["Lexical Normalization and Cleaning"]
-            NORM --> SPLIT["Hybrid Clause Splitter<br/>(Punctuation + Conjunctions)"]
-            SPLIT --> ROUTER["DistilBERT Intent Router<br/>(T = 0.96, Top-k = 5)"]
-            ROUTER --> GUARD["Semantic Guard and Critical-Keyword Overrides"]
-            GUARD --> COMP{"Complexity C(q)"}
-        end
+<p align="center">
+  <img width="564" height="429" alt="Capture" src="https://github.com/user-attachments/assets/5b0eb96b-08da-4267-b392-4c24908ffff6" />
 
-        subgraph S2["2. Dual-Stream Grounding and Synthesis"]
-            RAG["FAISS Semantic RAG<br/>(all-MiniLM-L6-v2, Cosine)"]
-            SLM["Gemma-2B PEFT / LoRA<br/>(Local Domain Draft)"]
-            FUSION["Dual-Stream Knowledge Fusion<br/>(q + Policy + Draft)"]
-            RAG --> FUSION
-            SLM --> FUSION
-        end
+</p>
 
-        subgraph S3["3. Fault-Tolerant Execution and Output"]
-            GROQ_CHECK{"Groq Cloud Active?<br/>(under 9.0 s)"}
-            REFINE["Groq Cloud Refinement<br/>(gpt-oss-20b, T = 0.2)"]
-            FALLBACK["Local SLM Draft<br/>Fallback"]
-            OUT["Final Banking Response (y)"]
-            GROQ_CHECK -->|"Yes"| REFINE
-            GROQ_CHECK -->|"No / Timeout"| FALLBACK
-            REFINE --> OUT
-            FALLBACK --> OUT
-        end
-
-        FAST["Direct FAISS Policy<br/>Lookup (Fast Path)"]
-
-        COMP -->|"Complex"| RAG
-        COMP -->|"Complex"| SLM
-        COMP -->|"Simple: #124;U#124; = 1 and simple"| FAST
-        FUSION --> GROQ_CHECK
-        FAST --> OUT
-    end
-
-    classDef box fill:#f2f2f2,stroke:#333,color:#000;
-    classDef dec fill:#ffffff,stroke:#333,color:#000;
-    class Q,NORM,SPLIT,ROUTER,GUARD,RAG,SLM,FUSION,REFINE,FALLBACK,OUT,FAST box;
-    class COMP,GROQ_CHECK dec;
-    style ARCH fill:#ffffff,stroke:#999,stroke-dasharray:5 5
-    style S1 fill:#fafafa,stroke:#666,stroke-dasharray:5 5
-    style S2 fill:#fafafa,stroke:#666,stroke-dasharray:5 5
-    style S3 fill:#fafafa,stroke:#666,stroke-dasharray:5 5
-```
-
-**Illustrative compound query trace**
-
-```mermaid
-flowchart TB
-    subgraph TRACE["Illustrative Compound Query Trace"]
-        E0["Input Query"] --> E1["#quot;Um, I lost my card, and there's<br/>a payment I don't recognise.#quot;"]
-        E1 --> E2["s1: #quot;I lost my card#quot;<br/>s2: #quot;there's a payment I don't recognise#quot;"]
-        E2 --> E3["s1 → lost_or_stolen_card<br/>s2 → card_payment_not_recognised"]
-        E3 --> E4["Security terms detected: both<br/>intents prioritised as high-risk"]
-        E4 --> E5["Check the number of intents, #124;U#124;<br/>Here #124;U#124; = 2"]
-        E5 -->|"If #124;U#124; ≥ 2: Complex"| E6["Retrieve lost-card and disputed-payment<br/>policies; Gemma writes a local draft"]
-        E5 -->|"If #124;U#124; = 1 and simple"| ESIMPLE["Direct FAISS Policy<br/>Lookup (Fast Path)<br/>No Gemma or cloud call"]
-        E6 --> E7["Combine query, retrieved policies<br/>and draft into one prompt"]
-        E7 --> E8["Cloud responds within 9.0 s → Yes"]
-        E8 --> E9["Cloud model refines the draft<br/>(on timeout, the draft is returned)"]
-        E9 --> E10["#quot;Please block your card now, then report<br/>the unrecognised payment so it can be reviewed.#quot;"]
-        ESIMPLE --> E10
-    end
-
-    classDef box fill:#f2f2f2,stroke:#333,color:#000;
-    class E0,E1,E2,E3,E4,E5,E6,E7,E8,E9,E10,ESIMPLE box;
-    style TRACE fill:#ffffff,stroke:#999,stroke-dasharray:5 5
-```
-
-
-*Fig. 1: Overview of the proposed safety-hardened, multi-intent banking conversational AI architecture, with an illustrative compound query traced through it, step by step.*
+<p align="center">
+  <em><b>Fig. 1</b> Overview of the proposed safety-hardened, multi-intent banking conversational AI architecture, with an illustrative compound query traced through it, step by step.</em>
+</p>
 
 ---
 
